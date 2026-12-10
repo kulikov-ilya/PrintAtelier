@@ -35,7 +35,7 @@ jobs:
           app="$RUNNER_TEMP/PrintAtelierBuild/Build/Products/Release-iphoneos/PrintAtelier.app"
           executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")
           test -x "$app/$executable"
-          lipo -verify_arch arm64 "$app/$executable"
+          lipo "$app/$executable" -verify_arch arm64
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           ditto "$app" "$RUNNER_TEMP/ipa/Payload/PrintAtelier.app"
           cd "$RUNNER_TEMP/ipa"
